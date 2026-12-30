@@ -80,6 +80,18 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
+        {process.env.NODE_ENV === 'production' && (
+          <>
+            <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N8PMD72H" />
+            <script
+              dangerouslySetInnerHTML={{
+                __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());`,
+              }}
+            />
+          </>
+        )}
         <script dangerouslySetInnerHTML={{ __html: appearanceScript }} />
       </head>
       <body className="min-h-screen flex flex-col bg-background text-foreground font-sans antialiased">
